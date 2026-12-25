@@ -48,11 +48,14 @@ export function useTrafficLight() {
 
   return {
     // props
-    light,
+    // light,
     countdown,
     colors,
 
     // computed
     percentage: (countdown / 5) * 100,
+    greenLight: (light === 'green' ? colors[light] : colors.default),
+    redLight: (light === 'red' ? colors[light] : colors.default),
+    yellowLight: (light === 'yellow' ? colors[light] : colors.default)
   }
 }

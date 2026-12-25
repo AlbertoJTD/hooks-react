@@ -1,7 +1,7 @@
 import { useTrafficLight } from "../hooks/useTrafficLight";
 
 export function TrafficLightWithHook() {
-  const {light, countdown, colors, percentage} = useTrafficLight();
+  const {greenLight, yellowLight, redLight, countdown, colors, percentage} = useTrafficLight();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 flex items-center justify-center p-4">
@@ -13,9 +13,9 @@ export function TrafficLightWithHook() {
           <div className="bg-blue-500 h-2 rounded-full transition-all duration-1000 ease-linear" style={{width: `${percentage}%`}}></div>
         </div>
 
-        <div className={`w-32 h-32 ${light === 'red' ? colors[light] : colors.default} rounded-full`}></div>
-        <div className={`w-32 h-32 ${light === 'yellow' ? colors[light] : colors.default} rounded-full`}></div>
-        <div className={`w-32 h-32 ${light === 'green' ? colors[light] : colors.default} rounded-full`}></div>
+        <div className={`w-32 h-32 ${redLight} rounded-full`}></div>
+        <div className={`w-32 h-32 ${yellowLight} rounded-full`}></div>
+        <div className={`w-32 h-32 ${greenLight} rounded-full`}></div>
       </div>
     </div>
   );
