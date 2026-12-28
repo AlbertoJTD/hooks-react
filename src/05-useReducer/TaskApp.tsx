@@ -34,8 +34,15 @@ export const TasksApp = () => {
   };
 
   const toggleTodo = (id: number) => {
-    console.log('Cambiar de true a false', id);
+    // console.log('Cambiar de true a false', id);
+    const updateTodos = todos.map(todo => {
+      if (todo.id === id)
+        return {...todo, completed: !todo.completed}
 
+      return todo
+    });
+
+    setTodos(updateTodos);
   };
 
   const deleteTodo = (id: number) => {
