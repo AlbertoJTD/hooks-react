@@ -40,7 +40,7 @@ export const TasksApp = () => {
 
   const deleteTodo = (id: number) => {
     console.log('Eliminar tarea', id);
-
+    setTodos(prev => [...prev.filter(todo => todo.id != id)])
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
