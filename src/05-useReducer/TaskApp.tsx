@@ -18,8 +18,19 @@ export const TasksApp = () => {
   const [inputValue, setInputValue] = useState('');
 
   const addTodo = () => {
-    console.log('Agregar tarea', inputValue);
+    const text = inputValue.toString().trim();
+    if (text.length === 0) return;
 
+    // console.log('Agregar tarea', inputValue);
+    const newTodo: Todo = {
+      id: Date.now(),
+      text: text,
+      completed: false
+    };
+
+    // setTodos((prev) => [...prev, newTodo]);
+    setTodos([newTodo, ...todos]);
+    setInputValue('');
   };
 
   const toggleTodo = (id: number) => {
