@@ -12,9 +12,14 @@ export type TaskAction =
 | { type: 'TOGGLE_TODO', payload: number }
 | { type: 'DELETE_TODO', payload: number }
 
-// length: number;
-// completed: number;
-// pending: number;
+export const getTasksInitialState = (): TaskState => {
+  return {
+    todos: [],
+    length: 0,
+    completed: 0,
+    pending: 0
+  }
+}
 
 const numberOfItems = (todos: Todo[]): number => {
   return todos.length;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useReducer, useState } from 'react';
 
 import { Plus, Trash2, Check } from 'lucide-react';
 
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getTasksInitialState, tasksReducer } from './reducer/tasksReducer';
 
 export interface Todo {
   id: number;
@@ -14,51 +15,31 @@ export interface Todo {
 }
 
 export const TasksApp = () => {
-  const [todos, setTodos] = useState<Todo[]>([]);
   const [inputValue, setInputValue] = useState('');
+  const [state, dispatch] = useReducer(tasksReducer, getTasksInitialState())
 
   const addTodo = () => {
     const text = inputValue.toString().trim();
     if (text.length === 0) return;
 
-    // console.log('Agregar tarea', inputValue);
-    const newTodo: Todo = {
-      id: Date.now(),
-      text: text,
-      completed: false
-    };
-
-    // setTodos((prev) => [...prev, newTodo]);
-    setTodos([newTodo, ...todos]);
+    dispatch({type: 'ADD_TODO', payload: text});
     setInputValue('');
   };
 
   const toggleTodo = (id: number) => {
-    // console.log('Cambiar de true a false', id);
-    const updateTodos = todos.map(todo => {
-      if (todo.id === id)
-        return {...todo, completed: !todo.completed}
-
-      return todo
-    });
-
-    setTodos(updateTodos);
+    dispatch({type: 'TOGGLE_TODO', payload: id})
   };
 
   const deleteTodo = (id: number) => {
-    console.log('Eliminar tarea', id);
-    setTodos(prev => [...prev.filter(todo => todo.id != id)])
+    dispatch({type: 'DELETE_TODO', payload: id})    
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    // console.log('Presiono enter');
-    // console.log({key: e.key});
     if (e.key === 'Enter')
       addTodo();
   };
 
-  const completedCount = todos.filter((todo) => todo.completed).length;
-  const totalCount = todos.length;
+  const { todos, completed: completedCount, length: totalCount, pending } = state;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-4">
