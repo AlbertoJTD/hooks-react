@@ -13,12 +13,17 @@ export type TaskAction =
 | { type: 'DELETE_TODO', payload: number }
 
 export const getTasksInitialState = (): TaskState => {
-  return {
-    todos: [],
-    length: 0,
-    completed: 0,
-    pending: 0
-  }
+  const localStorageState = localStorage.getItem('taks-state');
+
+  if (!localStorageState)
+    return {
+      todos: [],
+      length: 0,
+      completed: 0,
+      pending: 0
+    }
+  
+  return JSON.parse(localStorageState);
 }
 
 const numberOfItems = (todos: Todo[]): number => {

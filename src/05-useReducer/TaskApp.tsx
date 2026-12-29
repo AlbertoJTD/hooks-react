@@ -1,4 +1,4 @@
-import { useReducer, useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 
 import { Plus, Trash2, Check } from 'lucide-react';
 
@@ -16,7 +16,11 @@ export interface Todo {
 
 export const TasksApp = () => {
   const [inputValue, setInputValue] = useState('');
-  const [state, dispatch] = useReducer(tasksReducer, getTasksInitialState())
+  const [state, dispatch] = useReducer(tasksReducer, getTasksInitialState());
+
+  useEffect(() => {
+    localStorage.setItem('taks-state', JSON.stringify(state))
+  }, [state])
 
   const addTodo = () => {
     const text = inputValue.toString().trim();
