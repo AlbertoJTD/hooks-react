@@ -1,4 +1,5 @@
 import type { Todo } from "../TaskApp"
+import * as z from "zod";
 
 interface TaskState {
   todos: Todo[];
@@ -7,23 +8,43 @@ interface TaskState {
   pending: number;
 }
 
+const initialTodosState = {
+  todos: [],
+  length: 0,
+  completed: 0,
+  pending: 0
+}
+
 export type TaskAction = 
 | { type: 'ADD_TODO', payload: string }
 | { type: 'TOGGLE_TODO', payload: number }
 | { type: 'DELETE_TODO', payload: number }
 
+const TodoSchema = z.object({
+  id: z.number(),
+  text: z.string(),
+  completed: z.boolean(),
+});
+
+const TaskStateSchema = z.object({
+  todos: z.array(TodoSchema),
+  length: z.number(),
+  completed: z.number(),
+  pending: z.number(),
+});
+
 export const getTasksInitialState = (): TaskState => {
   const localStorageState = localStorage.getItem('taks-state');
 
-  if (!localStorageState)
-    return {
-      todos: [],
-      length: 0,
-      completed: 0,
-      pending: 0
-    }
+  if (!localStorageState) return initialTodosState;
   
-  return JSON.parse(localStorageState);
+  const result = TaskStateSchema.safeParse(JSON.parse(localStorageState));
+  if (result.error) {
+    // console.log(result.error);
+    return initialTodosState;
+  }
+
+  return result.data;
 }
 
 const numberOfItems = (todos: Todo[]): number => {
