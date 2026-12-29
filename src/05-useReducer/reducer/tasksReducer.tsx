@@ -12,6 +12,22 @@ export type TaskAction =
 | { type: 'TOGGLE_TODO', payload: number }
 | { type: 'DELETE_TODO', payload: number }
 
+// length: number;
+// completed: number;
+// pending: number;
+
+const numberOfItems = (todos: Todo[]): number => {
+  return todos.length;
+}
+
+const completedItems = (todos: Todo[]): number => {
+  return todos.filter(todo => todo.completed).length;
+}
+
+const pendingItems = (todos: Todo[]): number => {
+  return todos.filter(todo => !todo.completed).length;
+}
+
 export const tasksReducer = (state: TaskState, action: TaskAction): TaskState => {
   switch(action.type) {
     case "ADD_TODO":
@@ -20,10 +36,14 @@ export const tasksReducer = (state: TaskState, action: TaskAction): TaskState =>
         text: action.payload,
         completed: false
       };
+      const newTodoList = [...state.todos, newTodo];
 
       return {
         ...state,
-        todos: [...state.todos, newTodo]
+        todos: newTodoList,
+        length: numberOfItems(newTodoList),
+        // completed: completedItems(newTodoList), // no se requiere porque no cambia
+        pending: pendingItems(newTodoList)
       };
 
     case "TOGGLE_TODO":
@@ -36,13 +56,20 @@ export const tasksReducer = (state: TaskState, action: TaskAction): TaskState =>
 
       return {
         ...state,
-        todos: updateTodos
+        todos: updateTodos,
+        length: numberOfItems(updateTodos),
+        completed: completedItems(updateTodos),
+        pending: pendingItems(updateTodos)
       };
 
     case "DELETE_TODO":
+      const filteredTodos = state.todos.filter(todo => todo.id != action.payload)
       return {
         ...state,
-        todos: state.todos.filter(todo => todo.id != action.payload)
+        todos: filteredTodos,
+        length: numberOfItems(filteredTodos),
+        completed: completedItems(filteredTodos),
+        pending: pendingItems(filteredTodos)
       }
 
     default:
