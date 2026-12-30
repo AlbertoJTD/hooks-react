@@ -61,16 +61,18 @@ export const ScrambleWords = () => {
     e.preventDefault();
 
     // console.log('Intento de adivinanza:', guess, currentWord);
-    if (errorCounter <= maxAllowErrors) {
+    if (guess === currentWord) {
+      setPoints(points + 1)
+    } else {
       if (errorCounter >= maxAllowErrors) {
         setIsGameOver(!isGameOver)
         return
       }
 
-      setErrorCounter(errorCounter + 1);
+      if (errorCounter <= maxAllowErrors)
+        setErrorCounter(errorCounter + 1);
     }
 
-    setPoints(points + 1)
     nextWord();
   };
 
