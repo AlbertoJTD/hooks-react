@@ -59,25 +59,52 @@ export const ScrambleWords = () => {
   const handleGuessSubmit = (e: React.FormEvent) => {
     // Previene el refresh de la página
     e.preventDefault();
-    // Implementar lógica de juego
+
     // console.log('Intento de adivinanza:', guess, currentWord);
-    if (guess !== currentWord) {
-      // console.log('ERROR & MINUS A POINT');
+    if (errorCounter <= maxAllowErrors) {
+      if (errorCounter >= maxAllowErrors) {
+        setIsGameOver(!isGameOver)
+        return
+      }
+
       setErrorCounter(errorCounter + 1);
-    } else {
-      setPoints(points + 1)
     }
+
+    setPoints(points + 1)
+    nextWord();
   };
+
+  const nextWord = () => {
+    const currentWordIndex = words.findIndex(word => word === currentWord);
+    const numberOfWords = words.length
+
+    if (currentWordIndex > numberOfWords) return;
+
+    const newIndex = currentWordIndex + 1;
+    if (newIndex >= numberOfWords) return;
+
+    const newWord = words[newIndex]
+
+    setCurrentWord(newWord);
+    setScrambledWord(scrambleWord(newWord));
+    setGuess('');
+  }
 
   const handleSkip = () => {
-    console.log('Palabra saltada');
-
-    
+    nextWord();
+    setSkipCounter(skipCounter + 1);
   };
-
+  
   const handlePlayAgain = () => {
-    console.log('Jugar de nuevo');
-    
+    setWords(shuffleArray(GAME_WORDS));
+    const newWord = words[0];
+    setCurrentWord(newWord);
+    setScrambledWord(scrambleWord(newWord));
+    setErrorCounter(0);
+    setSkipCounter(0);
+    setPoints(0);
+    setIsGameOver(false);
+    setGuess('');
   };
 
   //! Si ya no hay palabras para jugar, se muestra el mensaje de fin de juego
