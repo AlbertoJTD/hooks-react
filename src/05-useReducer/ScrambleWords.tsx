@@ -62,7 +62,8 @@ export const ScrambleWords = () => {
     // Implementar lógica de juego
     // console.log('Intento de adivinanza:', guess, currentWord);
     if (guess !== currentWord) {
-      console.log('ERROR & MINUS A POINT');
+      // console.log('ERROR & MINUS A POINT');
+      setErrorCounter(errorCounter + 1);
     } else {
       setPoints(points + 1)
     }
