@@ -35,6 +35,7 @@ const GAME_WORDS = [
 export type ScrambleWordsAction =
 | { type: "SET_GUESS", payload: string }
 | { type: "CHECK_ANSWER" }
+| { type: "SKIP_WORD"}
 | { type: "NOT_IMPLEMENTED_YET"}
 
 // Esta función mezcla el arreglo para que siempre sea aleatorio
@@ -96,8 +97,8 @@ export const scrambleWordReducer = (state: ScrambleWordsState, action: ScrambleW
           ...state,
           points: state.points + 1,
           guess: '',
-          currentWord: newWord,
-          scrambledWord: scrambleWord(newWord?.toString())
+          currentWord:  nextWord(state.words, state.currentWord),
+          scrambledWord: scrambleWord( nextWord(state.words, state.currentWord)?.toString())
         }
       }
 
@@ -106,9 +107,19 @@ export const scrambleWordReducer = (state: ScrambleWordsState, action: ScrambleW
         guess: '',
         errorCounter: state.errorCounter + 1,
         isGameOver: (state.errorCounter + 1) >= state.maxAllowErrors,
-        
-        // currentWord: newWord,
-        // scrambledWord: scrambleWord(newWord?.toString())
+        currentWord: nextWord(state.words, state.currentWord || ''),
+        scrambledWord: scrambleWord(nextWord(state.words, state.currentWord || '')?.toString())
+      }
+    
+    case 'SKIP_WORD':
+      const newWord = nextWord(state.words, state.currentWord || '');
+
+      return {
+        ...state,
+        guess: '',
+        skipCounter: state.skipCounter + 1,
+        currentWord: newWord,
+        scrambledWord: scrambleWord(newWord?.toString())
       }
 
     default:

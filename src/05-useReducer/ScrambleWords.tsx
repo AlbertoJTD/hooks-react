@@ -47,8 +47,9 @@ export const ScrambleWords = () => {
   };
 
   const handleSkip = () => {
-    // nextWord();
-    // setSkipCounter(skipCounter + 1);
+    dispatch({
+      type: 'SKIP_WORD'
+    })
   };
   
   const handlePlayAgain = () => {
