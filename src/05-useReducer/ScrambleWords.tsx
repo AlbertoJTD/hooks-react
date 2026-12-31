@@ -39,45 +39,12 @@ export const ScrambleWords = () => {
 
   const handleGuessSubmit = (e: React.FormEvent) => {
     // // Previene el refresh de la página
-    // e.preventDefault();
+    e.preventDefault();
 
-    // // console.log('Intento de adivinanza:', guess, currentWord);
-    // if (guess === currentWord) {
-    //   setPoints(points + 1);
-
-    //   confetti({
-    //     particleCount: 100,
-    //     spread: 120,
-    //     origin: { y: 0.6 }
-    //   });
-    // } else {
-    //   if (errorCounter >= maxAllowErrors) {
-    //     setIsGameOver(!isGameOver)
-    //     return
-    //   }
-
-    //   if (errorCounter <= maxAllowErrors)
-    //     setErrorCounter(errorCounter + 1);
-    // }
-
-    // nextWord();
+    dispatch({
+      type: 'CHECK_ANSWER'
+    })
   };
-
-  const nextWord = () => {
-    // const currentWordIndex = words.findIndex(word => word === currentWord);
-    // const numberOfWords = words.length
-
-    // if (currentWordIndex > numberOfWords) return;
-
-    // const newIndex = currentWordIndex + 1;
-    // if (newIndex >= numberOfWords) return;
-
-    // const newWord = words[newIndex]
-
-    // setCurrentWord(newWord);
-    // setScrambledWord(scrambleWord(newWord));
-    // setGuess('');
-  }
 
   const handleSkip = () => {
     // nextWord();
@@ -176,7 +143,10 @@ export const ScrambleWords = () => {
                     value={guess}
                     onChange={(e) =>
                       // setGuess(e.target.value.toUpperCase().trim())
-                      console.log(e.target.value)
+                      dispatch({
+                        type: 'SET_GUESS',
+                        payload: e.target.value
+                      })
                     }
                     placeholder="Ingresa tu palabra..."
                     className="text-center text-lg font-semibold h-12 border-2 border-indigo-200 focus:border-indigo-500 transition-colors"

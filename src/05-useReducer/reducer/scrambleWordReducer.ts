@@ -1,5 +1,5 @@
 export interface ScrambleWordsState {
-  currentWord: string;
+  currentWord: string | null;
   errorCounter: number;
   guess: string;
   isGameOver: boolean;
@@ -33,6 +33,8 @@ const GAME_WORDS = [
 ];
 
 export type ScrambleWordsAction =
+| { type: "SET_GUESS", payload: string }
+| { type: "CHECK_ANSWER" }
 | { type: "NOT_IMPLEMENTED_YET"}
 
 // Esta función mezcla el arreglo para que siempre sea aleatorio
@@ -48,18 +50,31 @@ const scrambleWord = (word: string = '') => {
     .join('');
 };
 
+const nextWord = (words: string[], currentWord: string): string | null => {
+  const currentWordIndex = words.findIndex(word => word === currentWord);
+  const numberOfWords = words.length
+
+  if (currentWordIndex > numberOfWords) return null;
+
+  const newIndex = currentWordIndex + 1;
+  if (newIndex >= numberOfWords) return null;
+
+  const newWord = words[newIndex]
+  return newWord;
+  }
+
 export const getInitialState = (): ScrambleWordsState => {
   const shuffledWords = shuffleArray([...GAME_WORDS]);
 
   return {
-    currentWord: '',
+    currentWord: shuffledWords[0],
     errorCounter: 0,
     guess: '',
     isGameOver: false,
     maxAllowErrors: 3,
     maxSkips: 3,
     points: 0,
-    scrambledWord: shuffledWords[0],
+    scrambledWord: scrambleWord(shuffledWords[0]),
     skipCounter: 0,
     words: shuffledWords,
     totalWords: shuffledWords.length
@@ -68,6 +83,34 @@ export const getInitialState = (): ScrambleWordsState => {
 
 export const scrambleWordReducer = (state: ScrambleWordsState, action: ScrambleWordsAction): ScrambleWordsState => {
   switch(action.type) {
+    case 'SET_GUESS':
+      return {
+        ...state,
+        guess: action.payload.trim().toUpperCase()
+      }
+    case 'CHECK_ANSWER':
+      if (state.guess === state.currentWord) {
+        const newWord = nextWord(state.words, state.currentWord);
+
+        return {
+          ...state,
+          points: state.points + 1,
+          guess: '',
+          currentWord: newWord,
+          scrambledWord: scrambleWord(newWord?.toString())
+        }
+      }
+
+      return {
+        ...state,
+        guess: '',
+        errorCounter: state.errorCounter + 1,
+        isGameOver: (state.errorCounter + 1) >= state.maxAllowErrors,
+        
+        // currentWord: newWord,
+        // scrambledWord: scrambleWord(newWord?.toString())
+      }
+
     default:
       return state;
   }
